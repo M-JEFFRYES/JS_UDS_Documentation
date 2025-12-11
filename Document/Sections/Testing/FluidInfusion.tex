@@ -1,4 +1,191 @@
 \subsection{Fluid Infusion Testing Configuration}
 
-\chapterauthorsbox{\authmj}
+\subsubsection{Purpose}
+To verify the accuracy, stability, and performance of the fluid infusion subsystem used for bladder filling during urodynamic studies. This includes validation of infusion rate, infusion volume, and sampling performance.
+
+\subsubsection{Scope}
+Applies to the DC peristaltic pump, the cantilever load cell (used to measure infused volume and calculate flow rate), the pulse-width modulation (PWM) control circuit, and the associated software algorithms used to compute and display infusion rate and volume.  \\
+Testing must be completed following system assembly and prior to clinical use.
+
+\subsubsection{Test Criteria}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|p{4.5cm}|p{8.5cm}|}
+        \hline
+        \textbf{Parameter} & \textbf{Acceptance Criteria} \\
+        \hline
+        Infusion rate & Accuracy: $\pm 5$\% of the true value or $\pm 1$ mL/min (whichever is greater) \\
+        \hline
+        Infusion rate range & $0$ to $100$ mL/min, adjustable during infusion \\
+        \hline
+        Infusion volume range & $0$ to $1000$ mL \\
+        \hline
+        Sampling rate & $\geq 2$ Hz \\
+        \hline
+    \end{tabular}
+    \caption{Fluid Infusion Test Criteria}
+    \label{tab:fluid_infusion_test_criteria}
+\end{table}
+
+\subsubsection{Required Equipment}
+Confirm both the uroflowmetry and fluid infusion systems have been manufactured correctly (according to sections 4.4.2 and 4.4.4, respectively).
+
+Additional test equipment required:
+\begin{itemize}
+    \item Calibrated digital scales ($\pm 1$ g precision or better) or graduated cylinder (1000 mL minimum). \textit{Note: Ideally use digital scales if accessible.}
+    \item Stopwatch or timing software
+    \item Infusion fluid (density $\approx 1.00$ g/mL, Appendix 1) -- water at room temperature is sufficient
+\end{itemize}
+
+Maintain an error log during testing for observations or anomalies (e.g.\ unexpected readings).
+
+\subsubsection{Validation Procedures}
+Set up the system as per Figure~\ref{fig:fluid_infusion_setup}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Testing/fluidinfusion1.png}
+    \caption{Fluid Infusion Test Setup for infusion rate calibration and infusion rateb and volume accuracy test}
+    \label{fig:fluid_infusion_setup}
+\end{figure}
+
+
+
+\subsubsection*{(a) Pre-Test Set-Up}\mbox{}\\
+This section is to confirm that the fluid infusion system has been set up and manufactured correctly.
+\begin{enumerate}
+
+    \item Set up the fluid infusion system.
+    \item Verify the tubing, pump, and power connections.
+    \item Prime the pump and tubing with fluid (ensuring no air bubbles).
+    \item Ensure the volumetric cylinder is empty/the scales are tared.
+\end{enumerate}
+
+\subsubsection*{(b) Infusion Rate Calibration}\mbox{}\\
+
+\textbf{Purpose:} Establish the mapping between DC pump input value and actual infusion rate (mL/min).
+
+Currently, there is not a fixed relationship between the digital input value of the peristaltic pump and the flow rate it produces. This will depend on multiple factors including catheter and tubing diameters; therefore, it must be determined by the manufacturer.
+
+\begin{enumerate}
+    \item Run the pump for 10 seconds at each digital input value spanning the full range.
+    \item Record the fluid collected using the volumetric cylinder and stopwatch (or scales).
+    \item Compute the true flow rate:
+    \[
+        Q_{\text{true}} = \frac{V}{t}
+    \]
+    \item Define the relationship between the digital input value and flow rate.
+    \begin{itemize}
+        \item \textit{Note: To do this accurately, fit a linear or polynomial relationship between digital input values and measured flow rates.}
+    \end{itemize}
+    \item Identify the input values that produce approximately 10, 20, 30, 40, 50, 60, and 100 mL/min.
+\end{enumerate}
+
+\subsubsection*{(c) Infusion Rate and Volume Accuracy Test}
+
+\paragraph{Purpose}
+Verify infusion rate accuracy at clinically relevant input values over a longer period.
+
+\paragraph{Procedure}
+\begin{enumerate}
+    \item Set the pump to the previously identified input value approximating 10 mL/min.
+    \item Place an empty collection beaker on a calibrated digital scale and tare to zero (or use the volumetric cylinder).
+    \item For each selected input value:
+    \begin{enumerate}
+        \item Start the pump and a 60-second timer simultaneously.
+        \item Collect the infused fluid directly into the beaker.
+        \item Record the true infused volume from the scale. 
+        \item Compute the true infusion rate: $Q_\text{true} = V_\text{true}/60\text{s}$.
+        \item Record the system-reported infusion rate ($Q_\text{system}$) and infusion volume ($V_\text{system}$).
+        \item Repeat each condition three times.
+    \end{enumerate}
+    \item Repeat for all other input values (20, 30, 40, 50, 60, 100 mL/min). 
+    \item Calculate mean difference and standard deviation for both rate and volume.
+\end{enumerate}
+
+\paragraph{Acceptance Criteria}
+\begin{itemize}
+    \item Rate: $\lvert Q_\text{system} - Q_\text{true} \rvert \leq 5\%$ or $1$ mL/min (whichever is larger)
+    \item Volume: $\lvert V_\text{system} - V_\text{true} \rvert \leq 5\%$ or $5$ mL (whichever is larger)
+\end{itemize}
+
+\subsubsection*{(d) Uroflowmetry and Fluid Infusion Integration Test}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Testing/fluidinfusion2.png}
+    \caption{Example set-up for uroflowmetry and fluid infusion integration test}
+    \label{fig:fluid_infusion2_setup}
+\end{figure}
+
+\paragraph{Purpose}
+Repeat the infusion test using the uroflowmetry system to confirm the flow rate and volume voided. This ensures agreement between the infusion and uroflowmetry systems within the set criteria.\\
+\textit{Note: The uroflowmetry system must have been validated prior to this test}
+
+\paragraph{Procedure}
+\begin{enumerate}
+    \item Set the pump to each of the seven previously identified input values (10, 20, 30, 40, 50, 60, 100 mL/min).
+    \item For each selected input value:
+    \begin{enumerate}
+        \item Start the pump and uroflowmetry system simultaneously.
+        \item Collect the infused fluid directly into the beaker.
+        \item Record infusion system-reported infusion rate \& volume ($Q_\text{system}$, $V_\text{system}$) and uroflowmetry-reported flow rate \& volume ($Q_\text{uroflowmetry}$, $V_\text{uroflowmetry}$).
+        \item Repeat each condition three times.
+    \end{enumerate}
+    \item Calculate mean difference and standard deviation between the two systems.
+    \item Adjust the infusion rate during infusion (e.g., between 10 and 30 mL/min) and confirm that the change is captured by the uroflowmetry system.
+\end{enumerate}
+
+\paragraph{Acceptance Criteria}
+\begin{itemize}
+    \item Rate: $|Q_\text{infusion} - Q_\text{uroflowmetry}| \leq 5\%$ or 1 mL/min (whichever is larger)
+    \item Volume: $|V_\text{infusion} - V_\text{uroflowmetry}| \leq 5\%$ or 5 mL (whichever is larger)
+\end{itemize}
+
+
+\subsubsection*{(e) Sampling Rate Verification}
+
+\paragraph{Purpose}
+Confirm the data collection frequency meets the minimum requirement.
+
+\paragraph{Procedure}
+\begin{enumerate}
+    \item Operate the pump continuously for at least 30 seconds.
+    \item Export infusion data from the system (including timestamps).
+    \item Calculate mean sampling interval ($\Delta t$) and sampling frequency: $f = 1/\Delta t$.
+    \item Repeat three times for at least two different input values and varying pump operation times.
+\end{enumerate}
+
+\paragraph{Acceptance}
+Sampling frequency $\geq 2$ Hz.
+
+\subsubsection*{(f) Infusion Volume Verification}
+
+\paragraph{Purpose}
+Confirm the infusion system can deliver up to 1000 mL.
+
+\paragraph{Procedure}
+\begin{enumerate}
+    \item Set the pump to 100 mL/min.
+    \item Place an empty collection beaker on a calibrated digital scale and tare to zero (or use the volumetric cylinder).
+    \item Start fluid infusion until 1000 mL is reached.
+\end{enumerate}
+
+\paragraph{Acceptance}
+Infusion volume range: 0–1000 mL.
+
+\subsubsection{Reporting of results}
+Document the results of all tests, including:
+\begin{itemize}
+    \item Date of testing
+    \item Personnel involved
+    \item Equipment used (including calibration status)
+    \item Pump input values tested
+    \item Notes on anomalies
+    \item Status (pass/fail) of the above tests
+    \item Signature
+\end{itemize}
+
+\chapterauthorsbox{\authmj and \authem}
 \clearpage

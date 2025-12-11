@@ -1,5 +1,5 @@
+\clearpage
 \subsection{Pressure Measurement Configuration}
-
 \subsubsection{Purpose}
 This protocol defines the validation tests used to verify the accuracy, range, and performance of the pressure measurement system used in the Urodynamics Without Borders system. It ensures that the bladder (\pressurevesicalsymbol) and abdominal (\pressureabdominalsymbol) pressure channels provide reliable and reproducible measurements.
 
@@ -50,7 +50,7 @@ or unexpected readings).
     \label{fig:pressure_measurement_setup}
 \end{figure}
 
-\subsubsection*{Pre-test Setup}
+\subsubsection*{(a)Pre-test Setup}
 This section is to confirm that the system has been set-up and manufactured correctly. It will confirm if the reference level reset is functioning correctly, and that baseline drift is minimal.
 
 \begin{enumerate}
@@ -60,7 +60,7 @@ This section is to confirm that the system has been set-up and manufactured corr
     \item Use 'Zero channels' operation to reset baselines.
 \end{enumerate}
 
-\subsubsection*{Zero reference reset check}
+\subsubsection*{(b) Zero reference reset check}
 \begin{enumerate}
     \item Set \headwatersymbol to zero and re-zero the system.
     \item Confirm both pressure channels read $0 \pm 1$ \cmhtwosymbol, wait $10$ seconds and check that the readings remain stable ($\leq \pm 1$ \cmhtwosymbol \space drift at rest).
@@ -71,7 +71,7 @@ This section is to confirm that the system has been set-up and manufactured corr
 \end{enumerate}
 
 
-\subsubsection*{Static accuracy test}
+\subsubsection*{(c) Static accuracy test}
 Purpose: To test whether the system accurately measures a change in static pressure by varying the head of water (\headwatersymbol).
 \begin{enumerate}
     % \item Using the same set-up, as shown in figure \ref{fig:pressure_measurement_setup}
@@ -91,7 +91,7 @@ Purpose: To test whether the system accurately measures a change in static press
     \label{fig:pressure_testing_bland_altman_example}
 \end{figure}
 
-\subsubsection*{Range Verification}
+\subsubsection*{(d) Range Verification}
 
 \begin{enumerate}
     \item Repeat the static accuracy test at values $-30$ and $250$ \cmhtwosymbol
@@ -111,7 +111,7 @@ Use the following equations to calculate the mass that needs to be applied to gi
 \pressureequation
 
 
-\subsubsection*{Bandwidth/Sampling rate validation}
+\subsubsection*{(e) Bandwidth/Sampling rate validation}
 \begin{enumerate}
     \item  Sampling frequency
     \begin{enumerate}
@@ -131,7 +131,7 @@ Use the following equations to calculate the mass that needs to be applied to gi
 \end{enumerate}
 
 
-\subsubsection*{Verification of Pdet calculation}
+\subsubsection*{(f) Verification of Pdet calculation}
 Purpose: Confirm that the detrusor pressure calculation is implemented correctly in the software. \pressuredetrusorequation
 
 \begin{enumerate}
